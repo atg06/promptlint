@@ -23,7 +23,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=9.2.0"]
 yaml = ["pyyaml"]
 tiktoken = ["tiktoken"]
 all = ["pyyaml", "tiktoken"]
