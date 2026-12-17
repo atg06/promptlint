@@ -1,0 +1,14 @@
+{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a support bot. ALWAYS be POLITE and NEVER be rude. Give some tips when it helps."
+    },
+    {
+      "role": "user",
+      "content": "Please check the following customer email and reply: ${email_body}"
+    },
+    {"role": "assistant", "content": "Sure, I will take a look at it right away."}
+  ]
+}

@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible problem with promptlint.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues first.
+        For security problems, do not use this form; see SECURITY.md.
+
+  - type: input
+    id: version
+    attributes:
+      label: promptlint version
+      description: The output of `pip show promptlint` or the version you installed from the action or pre-commit hook.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command and a minimal prompt file. Remove any confidential content first.
+      placeholder: |
+        1. Create prompts/test.txt with the content below
+        2. Run `promptlint prompts/`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Paste the full output.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Configuration file, pyproject.toml section, or CI logs, if relevant.

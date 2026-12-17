@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an enhancement to promptlint's CLI, configuration, formatters, or integrations.
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To propose a new lint rule, use the "New rule" template instead.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like. A command-line example is helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      description: promptlint has no runtime dependencies and works offline. Please confirm the proposal respects this.
+      options:
+        - label: The proposal does not add a runtime dependency or network access.
+          required: true

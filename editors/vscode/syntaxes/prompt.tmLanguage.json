@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Prompt",
+  "scopeName": "source.prompt",
+  "patterns": [
+    { "include": "#directive" },
+    { "include": "#comment" },
+    { "include": "#jinja-comment" },
+    { "include": "#variable" },
+    { "include": "#tag" }
+  ],
+  "repository": {
+    "directive": {
+      "match": "(?:<!--|\\{#|#)\\s*(promptlint-(?:disable-next-line|disable-line|disable|enable))\\b([^\\n]*?)(?:-->|#\\})?$",
+      "captures": {
+        "1": { "name": "keyword.control.directive.promptlint" },
+        "2": { "name": "constant.other.rule-id.promptlint" }
+      }
+    },
+    "comment": {
+      "name": "comment.block.html.prompt",
+      "begin": "<!--",
+      "end": "-->"
+    },
+    "jinja-comment": {
+      "name": "comment.block.jinja.prompt",
+      "begin": "\\{#",
+      "end": "#\\}"
+    },
+    "variable": {
+      "patterns": [
+        {
+          "name": "variable.other.jinja.prompt",
+          "match": "\\{\\{\\s*[^{}\\n]*?\\s*\\}\\}"
+        },
+        {
+          "name": "variable.other.shell.prompt",
+          "match": "\\$\\{[^{}\\n]+\\}"
+        },
+        {
+          "name": "variable.other.format.prompt",
+          "match": "(?<!\\{)\\{[A-Za-z_][\\w.\\[\\]]*\\}(?!\\})"
+        }
+      ]
+    },
+    "tag": {
+      "name": "meta.tag.xml.prompt",
+      "match": "</?([A-Za-z_][\\w:.-]*)(?:\\s[^<>\\n]*)?/?>",
+      "captures": {
+        "1": { "name": "entity.name.tag.prompt" }
+      }
+    }
+  }
+}

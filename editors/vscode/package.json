@@ -1,0 +1,70 @@
+{
+  "name": "promptlint-vscode",
+  "displayName": "promptlint",
+  "description": "ESLint for LLM prompts: live diagnostics, hovers and quick fixes powered by the promptlint language server.",
+  "version": "0.1.0",
+  "publisher": "atg06",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "https://github.com/atg06/promptlint" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Programming Languages"],
+  "keywords": ["prompt", "llm", "lint", "promptlint"],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:prompt",
+    "onLanguage:plaintext",
+    "onLanguage:markdown",
+    "onLanguage:jinja",
+    "onLanguage:yaml"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "prompt",
+        "aliases": ["Prompt", "prompt"],
+        "extensions": [".prompt"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      { "language": "prompt", "scopeName": "source.prompt", "path": "./syntaxes/prompt.tmLanguage.json" }
+    ],
+    "configuration": {
+      "title": "promptlint",
+      "properties": {
+        "promptlint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the promptlint language server."
+        },
+        "promptlint.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the promptlint executable. When empty, 'promptlint' is tried and then 'python -m promptlint.lsp'."
+        },
+        "promptlint.args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["lsp"],
+          "description": "Arguments passed to the promptlint executable."
+        }
+      }
+    },
+    "commands": [
+      { "command": "promptlint.restart", "title": "promptlint: Restart Language Server" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "dependencies": { "vscode-languageclient": "^9.0.1" },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

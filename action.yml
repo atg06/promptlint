@@ -1,0 +1,76 @@
+name: "promptlint"
+description: "Lint LLM prompt files for vague wording, conflicting instructions, and injection-prone templates."
+author: "promptlint contributors"
+
+branding:
+  icon: "check-circle"
+  color: "purple"
+
+inputs:
+  paths:
+    description: "Space-separated files or directories to lint."
+    required: false
+    default: "."
+  format:
+    description: "Output format: stylish, json, sarif, github, or html. Ignored when sarif-file is set."
+    required: false
+    default: "github"
+  version:
+    description: "promptlint version to install from PyPI. Leave empty for the latest release."
+    required: false
+    default: ""
+  max-warnings:
+    description: "Fail when the number of warnings exceeds this value. Leave empty for no limit."
+    required: false
+    default: ""
+  min-score:
+    description: "Fail when the total quality score (0-100) is below this value. Leave empty to skip the check."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Write a SARIF 2.1.0 report to this file (for example for github/codeql-action/upload-sarif). Sets the format to sarif. Leave empty to print the chosen format to the log."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install promptlint
+      shell: bash
+      env:
+        PL_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        if [ -n "$PL_VERSION" ]; then
+          python -m pip install --quiet "promptlint==$PL_VERSION"
+        else
+          python -m pip install --quiet promptlint
+        fi
+
+    - name: Run promptlint
+      shell: bash
+      env:
+        PL_PATHS: ${{ inputs.paths }}
+        PL_FORMAT: ${{ inputs.format }}
+        PL_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        PL_MIN_SCORE: ${{ inputs.min-score }}
+        PL_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        set -euo pipefail
+        read -r -a paths <<< "${PL_PATHS:-.}"
+        args=(--format "$PL_FORMAT")
+        if [ -n "$PL_SARIF_FILE" ]; then
+          args=(--format sarif --output "$PL_SARIF_FILE")
+        fi
+        if [ -n "$PL_MAX_WARNINGS" ]; then
+          args+=(--max-warnings "$PL_MAX_WARNINGS")
+        fi
+        if [ -n "$PL_MIN_SCORE" ]; then
+          args+=(--min-score "$PL_MIN_SCORE")
+        fi
+        promptlint "${paths[@]}" "${args[@]}"

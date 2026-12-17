@@ -1,0 +1,6 @@
+- id: promptlint
+  name: promptlint
+  description: "Lint LLM prompt files for ambiguity, conflicts, and injection risks."
+  entry: promptlint
+  language: python
+  files: '\.(prompt|txt|md|j2|jinja)$'

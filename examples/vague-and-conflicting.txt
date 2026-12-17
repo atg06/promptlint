@@ -1,0 +1,5 @@
+Write a summary of the article. Give some examples, a few quotes and so on.
+Be concise. Provide a detailed, thorough explanation of the main arguments.
+Use bullet points for the key ideas. No lists anywhere in the answer.
+Don't use jargon.
+Respond in JSON. Respond in plain text.

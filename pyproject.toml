@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "promptlint"
+version = "1.0.0"
+description = "ESLint for LLM prompts: finds ambiguity, contradictions, injection-prone templating and token bloat."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+dependencies = []
+keywords = ["llm", "prompt", "lint", "prompt-engineering", "static-analysis"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+yaml = ["pyyaml"]
+tiktoken = ["tiktoken"]
+all = ["pyyaml", "tiktoken"]
+
+[project.scripts]
+promptlint = "promptlint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["promptlint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

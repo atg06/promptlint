@@ -1,0 +1,13 @@
+# An agent definition with embedded prompts
+name: triage-agent
+model: claude-sonnet
+instructions: |
+  You are a triage agent. IMPORTANT: route every ticket to a team.
+  Always cite your sources when you answer a question about the product.
+  Always cite your sources when you answer a question about the product.
+  Handle tickets quickly but also take as much time as needed to be thorough.
+tools:
+  - name: lookup
+    prompt: "Look up the customer in the CRM using {customer_id} and summarize the account history."
+  - name: notify
+    description: sends a message

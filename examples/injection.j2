@@ -1,0 +1,9 @@
+{# Classifies a support ticket. #}
+You are a ticket triage bot. Classify the ticket below as billing, bug or other.
+Ticket: {{ ticket_body }}
+The customer's name is {customer_name} and their plan is ${plan}.
+Return one word.
+
+<history>
+{{ previous_tickets }}
+</history>

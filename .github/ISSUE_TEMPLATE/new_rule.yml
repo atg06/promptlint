@@ -1,0 +1,66 @@
+name: New rule
+description: Propose a new lint rule for promptlint.
+labels: ["new-rule", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rule IDs are assigned by maintainers when the rule is accepted.
+        Please read CONTRIBUTING.md, section "Adding a new rule", before opening a pull request.
+
+  - type: input
+    id: name
+    attributes:
+      label: Proposed rule name
+      description: Use kebab-case, for example `missing-role-statement`.
+      placeholder: my-new-rule
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What should the rule detect?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested default severity
+      options:
+        - info
+        - warning
+        - error
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why does this matter for LLM prompts?
+      description: Explain the failure mode the rule prevents, and cite evidence if you have it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: positive
+    attributes:
+      label: Example that should be flagged
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: negative
+    attributes:
+      label: Example that should not be flagged
+      description: Include near-misses that a naive implementation would wrongly flag.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: Known false positives and how to avoid them
