@@ -63,7 +63,7 @@ class Config:
         if unknown:
             raise ConfigError("%s: unknown key(s): %s" % (where, ", ".join(sorted(unknown))))
         cfg = cls(source=source)
-        base_dir = Path(source).resolve().parent if source else None
+        base_dir = Path(source).resolve().parent if source and not source.startswith("<") else None  # "<preset ...>" is not a path
         if base_dir is not None:
             cfg.base_dir = str(base_dir)
 

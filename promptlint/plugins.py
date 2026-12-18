@@ -220,6 +220,7 @@ def load_plugin_module(name: str, base_dir: Optional[str] = None) -> List[Rule]:
         added = True
     try:
         try:
+            importlib.invalidate_caches()  # a plugin file may be newer than the finder cache
             mod = importlib.import_module(name)
         except ImportError as exc:
             raise PluginError("plugin %r cannot be imported: %s" % (name, exc)) from None
